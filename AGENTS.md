@@ -3,6 +3,7 @@ Project Rules
 - This is a read-only .NET MAUI application with three family tabs: Maraszkiewicz, Rosiak, and Humbla. Do not add features beyond the requested scope.
 - Use Vertical Slice Architecture: keep each feature's views, ViewModels, models, DTOs, interfaces, and services under Features/<FeatureName>/. Keep shared EF Core code in Database.
 - Use EF Core with SQLite, Fluent API, migrations, and constructor-injected DbContext options.
+- Use EF Core 11.
 - Use constructor DI, interfaces for services, and register dependencies in MauiProgram. Keep code-behind minimal.
 - Use CommunityToolkit.Mvvm (ObservableObject, explicit properties with SetProperty, explicit commands); no MVVM source generators.
 - Provide complete English/Polish localization in Resources/Localization/AppResources.resx and AppResources.pl.resx for all visible text.
