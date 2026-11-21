@@ -31,7 +31,7 @@
 		<ApplicationTitle>FamilyRoots.UI</ApplicationTitle>
 
 		<!-- App Identifier -->
-		<ApplicationId>com.companyname.familyroots.ui</ApplicationId>
+		<ApplicationId>eu.kmaraszkiewicz86.familyroots.ui</ApplicationId>
 
 		<!-- Versions -->
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
