@@ -2,6 +2,8 @@
 
 namespace FamilyRoots.UI
 {
+    using FamilyRoots.UI.Extensions;
+
     public static class MauiProgram
     {
         public static MauiApp CreateMauiApp()
@@ -14,6 +16,8 @@ namespace FamilyRoots.UI
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
+
+            builder.Services.InitializeDependencyInjectionConfiguration();
 
 #if DEBUG
     		builder.Logging.AddDebug();

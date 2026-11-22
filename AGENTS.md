@@ -2,9 +2,31 @@ Project Rules
 - Project path: src/FamilyRoots/FamilyRoots.UI; tests: src/FamilyRoots/FamilyRoots.UI.Tests. All project names start with FamilyRoots.
 - This is a read-only .NET MAUI application with three family tabs: Maraszkiewicz, Rosiak, and Humbla. Do not add features beyond the requested scope.
 - Use Vertical Slice Architecture: keep each feature's views, ViewModels, models, DTOs, interfaces, and services under Features/<FeatureName>/. Keep shared EF Core code in Database.
+- Keep database entities in Database/Entities/, Fluent API configurations in Database/Configurations/, migrations in Database/Migrations/, and the DbContext in Database/.
+
+  ```text
+  FamilyRoots.UI/
+  ├── Database/
+  │   ├── Entities/
+  │   │   └── Person.cs
+  │   ├── Configurations/
+  │   ├── Migrations/
+  │   └── FamilyRootsDbContext.cs
+  └── Features/
+      └── <FeatureName>/
+          ├── Views/
+          ├── ViewModels/
+          ├── Models/
+          ├── DTOs/
+          ├── Mappers/
+          ├── Interfaces/
+          └── Services/
+  ```
+
+- Keep DTOs and their mappers in the relevant Features/<FeatureName>/ directory; use Riok.Mapperly to map entities to DTOs.
 - Use EF Core with SQLite, Fluent API, migrations, and constructor-injected DbContext options.
 - Use EF Core 11.
-- Use constructor DI, interfaces for services, and register dependencies in MauiProgram. Keep code-behind minimal.
+- Use constructor DI and interfaces for services. Register views, ViewModels, services, repositories, queries, mappers, and database dependencies in the corresponding grouping methods in Extensions/DependencyInjectionExtension.cs; initialize these registrations from MauiProgram. Keep code-behind minimal.
 - Use CommunityToolkit.Mvvm (ObservableObject, explicit properties with SetProperty, explicit commands); no MVVM source generators.
 - Provide complete English/Polish localization in Resources/Localization/AppResources.resx and AppResources.pl.resx for all visible text.
 - Write all code and comments in English, use Microsoft naming conventions, nullable reference types, and async/await. Format multi-statement blocks on separate lines.
