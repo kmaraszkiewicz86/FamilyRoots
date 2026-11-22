@@ -1,4 +1,5 @@
 using FamilyRoots.UI.Database.Entities;
+using FamilyRoots.UI.Database.Configurations.FamilyData;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -13,5 +14,8 @@ public sealed class PersonConfiguration : IEntityTypeConfiguration<Person>
     {
         builder.ToTable("People");
         builder.HasKey(person => person.Id);
+        builder.HasData(Maraszkiewicz.People);
+        builder.HasData(Rosiak.People);
+        builder.HasData(Humbla.People);
     }
 }

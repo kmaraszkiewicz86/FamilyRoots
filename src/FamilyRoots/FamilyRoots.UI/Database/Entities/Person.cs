@@ -39,9 +39,15 @@ public sealed class Person
     /// <summary>Gets or sets whether the death date is given as circa because the exact date is not available in the source data.</summary>
     public bool DeathDateIsCirca { get; set; }
 
+    /// <summary>Gets or sets source information that cannot be represented by the other properties.</summary>
+    public string? SourceNotes { get; set; }
+
+    /// <summary>Gets the families associated with this person.</summary>
+    public IReadOnlyCollection<Family> Families { get; } = new List<Family>();
+
     /// <summary>Gets the relationships in which this person is the source.</summary>
-    public ICollection<PersonRelationship> RelationshipsFrom { get; } = new List<PersonRelationship>();
+    public IReadOnlyCollection<PersonRelationship> RelationshipsFrom { get; } = new List<PersonRelationship>();
 
     /// <summary>Gets the relationships in which this person is the target.</summary>
-    public ICollection<PersonRelationship> RelationshipsTo { get; } = new List<PersonRelationship>();
+    public IReadOnlyCollection<PersonRelationship> RelationshipsTo { get; } = new List<PersonRelationship>();
 }

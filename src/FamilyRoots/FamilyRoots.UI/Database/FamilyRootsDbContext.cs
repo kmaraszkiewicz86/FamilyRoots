@@ -14,18 +14,27 @@ public sealed class FamilyRootsDbContext : DbContext
     {
     }
 
+    /// <summary>Gets the families in the database.</summary>
+    public DbSet<Family> Families => Set<Family>();
+
     /// <summary>Gets the people in the database.</summary>
     public DbSet<Person> People => Set<Person>();
 
     /// <summary>Gets the relationships between people.</summary>
     public DbSet<PersonRelationship> PersonRelationships => Set<PersonRelationship>();
 
+    /// <summary>Gets the introductory texts about families.</summary>
+    public DbSet<FamilyHeader> FamilyHeaders => Set<FamilyHeader>();
+
     /// <summary>Configures the database model.</summary>
     /// <param name="modelBuilder">The builder used to configure the model.</param>
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+        modelBuilder.ApplyConfiguration(new FamilyConfiguration());
+        modelBuilder.ApplyConfiguration(new FamilyMemberConfiguration());
         modelBuilder.ApplyConfiguration(new PersonConfiguration());
         modelBuilder.ApplyConfiguration(new PersonRelationshipConfiguration());
+        modelBuilder.ApplyConfiguration(new FamilyHeaderConfiguration());
     }
 }

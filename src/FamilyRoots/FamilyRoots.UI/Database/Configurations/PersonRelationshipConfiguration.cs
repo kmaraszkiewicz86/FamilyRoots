@@ -1,4 +1,5 @@
 using FamilyRoots.UI.Database.Entities;
+using FamilyRoots.UI.Database.Configurations.FamilyData;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -23,5 +24,9 @@ public sealed class PersonRelationshipConfiguration : IEntityTypeConfiguration<P
             .WithMany(person => person.RelationshipsTo)
             .HasForeignKey(relationship => relationship.TargetPersonId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasData(Maraszkiewicz.Relationships);
+        builder.HasData(Rosiak.Relationships);
+        builder.HasData(Humbla.Relationships);
     }
 }
