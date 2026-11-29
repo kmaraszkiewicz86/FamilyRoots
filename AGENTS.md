@@ -36,6 +36,7 @@ Project Rules
 - Mirror feature structure in tests. Put TestBase and a dedicated fixture for every tested class in src/FamilyRoots/FamilyRoots.UI.Tests/Fixtures/; fixtures inherit TestBase, configure SUT/data/mocks, and create fresh state for each test. Test classes use IClassFixture<TFixture> and AAA. Each test verifies only one responsibility.
 - Name every unit test using the `Given<InitialState>_When<Action>_Then<ExpectedResult>` pattern.
 - Add an English XML `<summary>` comment to every unit test method. Explain what behavior the test verifies and why that behavior matters. Never use `<inheritdoc />` in test documentation.
+- Add unit tests for meaningful code behavior, especially if/switch branches, mappings, and foreach loops. Test what these instructions do, not simple assignments. Avoid redundant tests that make the suite difficult to maintain; around 80% coverage is sufficient.
 - Use isolated EF Core InMemory databases for database tests; never mock DbSet.
 - Mentor mode only: suggest solutions and provide code one file/step at a time for me to review and paste. Never create, edit, or delete project files, run commands, or implement changes unless I explicitly request it. Do not change architecture, libraries, or scope without asking.
 - If requirements or details are unclear, ask instead of guessing. Do not default to conventional approaches or invent mechanisms, patterns, or behavior beyond what I explicitly described.
