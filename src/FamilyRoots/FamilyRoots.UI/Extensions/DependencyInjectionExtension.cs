@@ -1,4 +1,8 @@
 using FamilyRoots.UI.Database;
+using FamilyRoots.UI.Features.FamilyTree.Interfaces;
+using FamilyRoots.UI.Features.FamilyTree.Services;
+using FamilyRoots.UI.Features.FamilyTree.ViewModels;
+using FamilyRoots.UI.Features.FamilyTree.Views;
 using Microsoft.EntityFrameworkCore;
 
 namespace FamilyRoots.UI.Extensions;
@@ -32,17 +36,17 @@ public static class DependencyInjectionExtension
 
         private IServiceCollection AddViews()
         {
-            return services;
+            return services.AddTransient<FamilyTreeDrawable>();
         }
 
         private IServiceCollection AddViewModels()
         {
-            return services;
+            return services.AddTransient<FamilyTreeViewModel>();
         }
 
         private IServiceCollection AddServices()
         {
-            return services;
+            return services.AddSingleton<IFamilyTreeDataService, FamilyTreeDataService>();
         }
 
         private IServiceCollection AddRepositories()
