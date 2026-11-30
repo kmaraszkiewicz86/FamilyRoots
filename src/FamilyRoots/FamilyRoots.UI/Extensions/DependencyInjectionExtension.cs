@@ -36,12 +36,17 @@ public static class DependencyInjectionExtension
 
         private IServiceCollection AddViews()
         {
-            return services.AddTransient<FamilyTreeDrawable>();
+            services.AddTransient<FamilyTreePage>();
+
+            return services;
         }
 
         private IServiceCollection AddViewModels()
         {
-            return services.AddTransient<FamilyTreeViewModel>();
+            services.AddTransient<FamilyTreeViewModel>();
+            services.AddTransient<FamilySelectionViewModel>();
+
+            return services;
         }
 
         private IServiceCollection AddServices()
